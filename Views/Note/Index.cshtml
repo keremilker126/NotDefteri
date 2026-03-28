@@ -1,0 +1,33 @@
+﻿@model List<Note>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">📒 Notlarım</h2>
+    <a href="/Note/Ekle/" class="btn btn-success">➕ Yeni Not</a>
+</div>
+
+<div class="row g-3">
+@foreach (var note in Model)
+{
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">@note.Baslik</h5>
+                <h6 class="card-subtitle mb-2 text-muted">@note.Tarih.ToString("dd.MM.yyyy HH:mm")</h6>
+                <p class="card-text flex-grow-1">@note.Icerik</p>
+
+                <div class="d-flex justify-content-end gap-2 mt-3">
+                    <a href="/Note/Duzenle/@note.Id" class="btn btn-outline-warning btn-sm">✏️ Düzenle</a>
+                    <a href="/Note/Sil/@note.Id" class="btn btn-outline-danger btn-sm">🗑️ Sil</a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info mt-4">
+        Henüz hiç not eklemedin. Yukarıdaki <strong>Yeni Not</strong> butonuna tıklayarak başlayabilirsin.
+    </div>
+}

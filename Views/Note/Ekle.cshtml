@@ -1,0 +1,27 @@
+<h2 class="mb-4">➕ Yeni Not Ekle</h2>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+        <form action="/Note/Ekle" method="post">
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Başlık</label>
+                <input name="Baslik" class="form-control form-control-lg" placeholder="Not başlığını gir..." />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">İçerik</label>
+                <textarea name="Icerik" class="form-control" rows="6" placeholder="Not içeriğini buraya yaz..."></textarea>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-semibold">Tarih</label>
+                <input name="Tarih" type="datetime-local" class="form-control" />
+            </div>
+
+            <div class="d-flex justify-content-end gap-2">
+                <a href="/Note/Index" class="btn btn-outline-secondary">İptal</a>
+                <button type="submit" class="btn btn-primary px-4">💾 Kaydet</button>
+            </div>
+        </form>
+    </div>
+</div>
